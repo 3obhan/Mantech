@@ -14,29 +14,38 @@ import { Fallacy } from './types';
  */
 
 const STORAGE_KEY = 'mantec_groq_api_key';
+// Keep the key in memory too, so BYOK still works when browser storage is blocked.
 // llama-3.3-70b-versatile was deprecated by Groq and shut down 2026-08-16.
 // openai/gpt-oss-120b is Groq's recommended production-grade replacement
 // (the other option, qwen/qwen3.6-27b, is preview-only on Groq — not ideal
 // for a flow that relies on strict JSON mode).
 const MODEL_ID = 'openai/gpt-oss-120b';
 
+let inMemoryGroqApiKey: string | null = null;
+
 export function getStoredGroqApiKey(): string | null {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) return stored;
   } catch {
-    return null;
+    // Safari private mode and restrictive browser settings may block storage.
   }
+  return inMemoryGroqApiKey;
 }
 
 export function setStoredGroqApiKey(key: string) {
+  const normalizedKey = key.trim();
+  inMemoryGroqApiKey = normalizedKey || null;
   try {
-    localStorage.setItem(STORAGE_KEY, key.trim());
+    if (normalizedKey) localStorage.setItem(STORAGE_KEY, normalizedKey);
+    else localStorage.removeItem(STORAGE_KEY);
   } catch {
-    /* ignore */
+    // The in-memory copy keeps the key usable for this browser session.
   }
 }
 
 export function clearStoredGroqApiKey() {
+  inMemoryGroqApiKey = null;
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch {
