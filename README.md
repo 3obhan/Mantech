@@ -1,4 +1,4 @@
-# Mantech | منطک
+# Mantech | منطچ
 
 **A bilingual Persian–English logical reasoning analyzer**  
 **ابزار دوزبانهٔ تحلیل خطاهای استدلالی و مغالطات منطقی**
@@ -12,7 +12,7 @@
 
 ### 1. Overview
 
-**Mantech (منطک)** is a browser-based application designed to examine Persian and English text for logical fallacies, contradictions, invalid inferences, category mistakes, and weaknesses in reasoning.
+**Mantech** is a browser-based application designed to examine Persian and English text for logical fallacies, contradictions, invalid inferences, category mistakes, and weaknesses in reasoning.
 
 The application aims to help users inspect arguments more carefully by identifying questionable passages and explaining why a particular inference may be defective.
 
@@ -121,15 +121,13 @@ See [LICENSE](./LICENSE) for the full terms. Third-party components remain subje
 
 ### ۱. معرفی
 
-**منطک (Mantech)** ابزاری دوزبانه و مبتنی بر مرورگر برای بررسی متن‌های فارسی و انگلیسی از نظر مغالطات منطقی، تناقض‌ها، استنتاج‌های نامعتبر، خطاهای مقوله‌ای و ضعف‌های استدلالی است.
+**منطچ** ابزاری دوزبانه و مبتنی بر مرورگر برای بررسی متن‌های فارسی و انگلیسی از نظر مغالطات منطقی، تناقض‌ها، استنتاج‌های نامعتبر، خطاهای مقوله‌ای و ضعف‌های استدلالی است.
 
-منطک تلاش می‌کند بخش‌های مسئله‌دار یک استدلال را مشخص کند و توضیح دهد که چرا یک نتیجه‌گیری یا شیوهٔ استدلال ممکن است از نظر منطقی اشکال داشته باشد.
-
-این ابزار ماهیت آموزشی و تحلیلی دارد و نتیجهٔ آن جایگزین داوری مستقل، بررسی تخصصی یا مشاورهٔ حقوقی، پزشکی، مالی و سایر خدمات حرفه‌ای نیست.
+منطچ تلاش می‌کند بخش‌های منطقا مسئله‌دار متن را مشخص کند و چرایی‌اش را توضیج دهد.
 
 ### ۲. سازوکار عملکرد
 
-معماری هوش مصنوعی منطک بر اجرای مدل درون مرورگر استوار است:
+معماری هوش مصنوعی منطچ بر اجرای مدل درون مرورگر استوار است:
 
 - **WebGPU:** دسترسی مرورگر به سخت‌افزار گرافیکی سازگار را فراهم می‌کند.
 - **WebLLM:** مدل‌های زبانی پشتیبانی‌شده را مستقیماً در مرورگر بارگیری و اجرا می‌کند.
@@ -206,10 +204,9 @@ npm run lint
 
 ### ۸. مالکیت و حقوق مادی و معنوی
 
-تمام حقوق مادی و معنوی مربوط به **منطک (Mantech)**، از جمله کد منبع اصیل، ساختار برنامه، دستورهای اختصاصی مدل، مستندات و عناصر بصری اصیل برند، متعلق به:
+تمام حقوق مادی و معنوی مربوط به **منطچ**، از جمله کد منبع اصیل، ساختار برنامه، دستورهای اختصاصی مدل، مستندات و عناصر بصری اصیل برند، متعلق به:
 
 **سبحان گنجی**  
-**توسعه‌دهندهٔ برند «هاردو» (Hardo)**
 
 است و کلیهٔ حقوق محفوظ است.
 
@@ -219,6 +216,6 @@ npm run lint
 
 ---
 
-**Mantech | منطک**  
+**Mantech | منطچ**  
 Copyright © 2026 Sobhan Ganji. All rights reserved.  
 **Proprietary Software — All Rights Reserved**
