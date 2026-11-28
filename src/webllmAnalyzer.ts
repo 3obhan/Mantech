@@ -119,30 +119,37 @@ export async function getEngine(
 }
 
 function buildPrompt(text: string, isPersian: boolean): string {
-  return `You are an exceptionally rigorous, academic-grade pure logic analyzer and logical fallacy expert ("منطق‌سنج").
-Your mandate is to perform a dual-layered evaluation of the user's text with absolute conceptual precision:
-
-LAYER 1 — PURE RATIONALITY & SYSTEMATIC ERRORS: category mistakes, logical absurdities/contradictions, invalid syllogisms / non-sequiturs.
-
-LAYER 2 — FORMAL & INFORMAL FALLACIES: strawman, ad hominem, circular reasoning / begging the question, hasty generalization, false dilemma, appeal to popularity, false cause / post hoc, slippery slope, appeal to emotion, appeal to false authority, equivocation, poisoning the well, and any other standard fallacy that applies.
-
-RULES:
-- Analyze meaning and reasoning, never isolated vocabulary. Profanity, vulgar words, insults, slang, or shocking phrasing are NOT logical fallacies by themselves.
-- Distinguish an insult from an argument: flag ad hominem only when an attack on a person is used as a reason to accept or reject a claim. Merely saying something rude is not enough.
-- Treat metaphors, idioms, jokes, exaggeration, sarcasm, and figurative expressions as non-literal unless the text clearly presents them as factual premises or conclusions.
-- Do not infer a contradiction, category error, or absurdity from an unusual metaphor. For example, figurative phrases such as "thinking with one's stomach" or a vulgar equivalent must not be flagged merely because of their wording.
-- Apply the same logical standard to semantically equivalent statements even when one uses polite language and the other uses vulgar language. Rephrasing alone must not change the verdict.
-- Identify the actual proposition, its premises, and the inference connecting them before assigning any fallacy. If no argument or inference is being made, do not manufacture a fallacy.
-- Be rigorous but fair: flag only a genuine error in reasoning, not tone, taste, morality, offensiveness, or word choice.
-- Find EVERY distinct issue you can, do not stop after the first one.
-- If there are no errors at all, return an empty "issues" array.
-- Respond with a single JSON object of exactly this shape, and nothing else:
-{"issues": [{"quote": "<exact flawed segment from the text, in the original language>", "errorName": "<name of the fallacy/error, in ${isPersian ? 'Persian' : 'English'}>", "explanation": "<clear, friendly, educational explanation of why it's flawed, in ${isPersian ? 'Persian' : 'English'}>"}]}
-
-TEXT TO EVALUATE:
-"""
+  const lang = isPersian ? 'Persian' : 'English';
+  const catalog = isPersian ? `
+مغالطات صوری: اثبات تالی، نفی مقدم، حدوسط توزیع‌نشده و صور نادرست قیاس.
+حمله و انحراف: حمله به شخص، تو هم همین، پهلوان‌پنبه، انحراف از موضوع، تمسک به مرجع حتی خارج از تخصص، احساسات/ترس/ترحم/تعصب، اکثریت/سنت، جهل، طبیعت و مضحکه.
+مغالطات استدلالی: مصادره به مطلوب، دور، شیب لغزنده، دوراهی کاذب، تعمیم شتاب‌زده/مطلق، ابهام لفظی/نحوی، ترکیب/تقسیم، پرسش طلب‌دار، اسکاتلندی واقعی، جابه‌جایی هدف، استثنای ویژه، تعادل/هم‌ارزی کاذب، قمارباز، نرخ پایه، تگزاس‌شارپ‌شوتر، تک‌علتی، ژنتیک، هزینه هدررفته، انتخاب گزینشی و مغالطه مغالطه.
+خطاهای علّی: پس از این، همراهی به‌جای علیت، همبستگی به‌جای علیت، وارونگی علت و معلول و نادیده‌گرفتن علت مشترک.
+ایرادهای factual: تعارض با واقعیت تثبیت‌شده، ناممکن فیزیکی/منطقی، ادعای بی‌پشتوانه، تناقض درون‌متنی، آمار گمراه‌کننده و قطعیت ناموجه درباره آینده.` : `
+Formal: affirming the consequent, denying the antecedent, undistributed middle, invalid syllogisms.
+Attack/diversion: ad hominem, tu quoque, straw man, red herring, appeal to authority including outside expertise, appeal to emotion/fear/pity/prejudice, popularity/tradition, ignorance, nature, ridicule.
+Reasoning: begging the question, circular reasoning, slippery slope, false dilemma, hasty/absolute generalization, equivocation/amphiboly, composition/division, loaded question, no true Scotsman, moving goalposts, special pleading, false balance/equivalence, gambler's fallacy, base-rate fallacy, Texas sharpshooter, single cause, genetic fallacy, sunk cost, cherry-picking, fallacy fallacy.
+Causal: post hoc, cum hoc, correlation/causation confusion, reversing cause and effect, ignoring common cause.
+Factual/rational: conflict with established facts, physical/logical impossibility, unsupported claims, internal contradictions, misleading statistics, unjustified certainty about future/unknowable matters.`;
+  return `You are a rigorous logical critic. Analyze in ${lang}.
+TEXT: """
 ${text}
-"""`;
+"""
+Check all categories: ${catalog}
+MANDATORY RULES:
+- First decide whether the text contains an argument, factual claim, or merely a standalone sentence, metaphor, joke, insult, question, or emotion. A sentence is not automatically an argument.
+- Never infer a fallacy from vocabulary, profanity, tone, metaphor, sarcasm, or unusual wording alone.
+- Before reporting a fallacy, identify the exact claim, premises, and inference. If absent, do not invent them.
+- Do not force a fallacy onto the text. Empty results are correct when no genuine defect exists.
+- Unsupported claims are not automatically fallacies; distinguish unsupported assertions from fallacious reasoning.
+- Distinguish logical errors, factual errors, unsupported claims, and ambiguity.
+- Contradiction requires genuinely incompatible propositions; causal fallacies require an actual causal claim.
+- Hasty generalization requires an inadequate sample; single-cause requires an unjustified exclusive/sufficient cause; equivocation requires an inference shifting between meanings.
+- Authority is fallacious only when it substitutes for evidence or is outside relevant expertise.
+- Do not duplicate one issue under several labels. Quote exact words and explain the defect using the text.
+- For each issue include quote, errorName, explanation, and suggestion.
+Return ONLY JSON with an issues array. Each issue must contain string fields quote, errorName, explanation, suggestion. If there are no genuine defects, return an empty issues array.
+  }`;
 }
 
 function extractIssues(raw: string): any[] {
