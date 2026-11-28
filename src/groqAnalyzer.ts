@@ -158,5 +158,6 @@ export async function runGroqAnalysis(text: string, lang: 'fa' | 'en'): Promise<
       quote: String(item.quote ?? ''),
       errorName: String(item.errorName ?? ''),
       explanation: String(item.explanation ?? ''),
+      suggestion: String(item.suggestion ?? ''),
     }));
 }
