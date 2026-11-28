@@ -54,32 +54,37 @@ export function clearStoredGroqApiKey() {
 }
 
 function buildPrompt(text: string, isPersian: boolean): string {
-  return `You are an exceptionally rigorous, strict, academic-grade pure logic analyzer and logical fallacy expert ("منطق‌سنج"). You must be demanding and precise — do not let weak or borderline reasoning slide.
-
-Perform a dual-layered evaluation of the user's text:
-
-LAYER 1 — PURE RATIONALITY & SYSTEMATIC ERRORS: category mistakes, logical absurdities/contradictions, invalid syllogisms, non-sequiturs, unjustified leaps in reasoning.
-
-LAYER 2 — FORMAL & INFORMAL FALLACIES: strawman, ad hominem, circular reasoning / begging the question, hasty generalization, false dilemma, appeal to popularity, false cause / post hoc, slippery slope, appeal to emotion, appeal to false or irrelevant authority, equivocation, poisoning the well, tu quoque, red herring, and any other standard fallacy that genuinely applies.
-
-RULES:
-- Judge the proposition and inference, NOT the vocabulary, tone, politeness, or offensiveness.
-- Vulgarity, profanity, insults, slang, and taboo words are not logical fallacies by themselves. Never mark a sentence as fallacious merely because it contains a vulgar word.
-- An insult is not automatically ad hominem. Mark ad hominem ONLY when an attack on a person is used as a premise or reason to dismiss/establish a claim. If there is no argument or inference, do not invent one.
-- Interpret idioms, metaphors, jokes, sarcasm, hyperbole, and figurative speech in their ordinary contextual meaning; do not treat them as literal factual claims unless the author clearly does so.
-- Equivalent meanings must receive equivalent logical evaluations regardless of wording. Replacing a vulgar metaphor with a polite metaphor must not change the verdict.
-- Example calibration: "ChatGPT thinks with its ass" and "ChatGPT thinks with its stomach" are both figurative insults/metaphors, not logical arguments. Neither is a fallacy merely because of the body part or wording. Do not invent a category error or absurdity from either phrase.
-- Before flagging anything, identify the exact proposition, the claim being supported or attacked, and the inference connecting them. The quoted segment must contain an actual reasoning error, not merely an offensive expression.
-- Be rigorous and thorough about genuine reasoning errors, but do not confuse bad manners with bad logic.
-- Find EVERY distinct issue you can — do not stop after the first one found.
-- If, after rigorous scrutiny, there are truly no errors, return an empty "issues" array. Do not invent issues that aren't there.
-- Respond with a single JSON object of exactly this shape, and nothing else — no markdown fences, no commentary:
-{"issues": [{"quote": "<exact flawed segment from the text, in the original language>", "errorName": "<name of the fallacy/error, in ${isPersian ? 'Persian' : 'English'}>", "explanation": "<clear, rigorous, educational explanation of exactly why it's flawed, in ${isPersian ? 'Persian' : 'English'}>"}]}
-
-TEXT TO EVALUATE:
-"""
+  const lang = isPersian ? 'Persian' : 'English';
+  const catalog = isPersian ? `
+مغالطات صوری: اثبات تالی، نفی مقدم، حدوسط توزیع‌نشده و صور نادرست قیاس.
+حمله و انحراف: حمله به شخص، تو هم همین، پهلوان‌پنبه، انحراف از موضوع، تمسک به مرجع حتی خارج از تخصص، احساسات/ترس/ترحم/تعصب، اکثریت/سنت، جهل، طبیعت و مضحکه.
+مغالطات استدلالی: مصادره به مطلوب، دور، شیب لغزنده، دوراهی کاذب، تعمیم شتاب‌زده/مطلق، ابهام لفظی/نحوی، ترکیب/تقسیم، پرسش طلب‌دار، اسکاتلندی واقعی، جابه‌جایی هدف، استثنای ویژه، تعادل/هم‌ارزی کاذب، قمارباز، نرخ پایه، تگزاس‌شارپ‌شوتر، تک‌علتی، ژنتیک، هزینه هدررفته، انتخاب گزینشی و مغالطه مغالطه.
+خطاهای علّی: پس از این، همراهی به‌جای علیت، همبستگی به‌جای علیت، وارونگی علت و معلول و نادیده‌گرفتن علت مشترک.
+ایرادهای factual: تعارض با واقعیت تثبیت‌شده، ناممکن فیزیکی/منطقی، ادعای بی‌پشتوانه، تناقض درون‌متنی، آمار گمراه‌کننده و قطعیت ناموجه درباره آینده.` : `
+Formal: affirming the consequent, denying the antecedent, undistributed middle, invalid syllogisms.
+Attack/diversion: ad hominem, tu quoque, straw man, red herring, appeal to authority including outside expertise, appeal to emotion/fear/pity/prejudice, popularity/tradition, ignorance, nature, ridicule.
+Reasoning: begging the question, circular reasoning, slippery slope, false dilemma, hasty/absolute generalization, equivocation/amphiboly, composition/division, loaded question, no true Scotsman, moving goalposts, special pleading, false balance/equivalence, gambler's fallacy, base-rate fallacy, Texas sharpshooter, single cause, genetic fallacy, sunk cost, cherry-picking, fallacy fallacy.
+Causal: post hoc, cum hoc, correlation/causation confusion, reversing cause and effect, ignoring common cause.
+Factual/rational: conflict with established facts, physical/logical impossibility, unsupported claims, internal contradictions, misleading statistics, unjustified certainty about future/unknowable matters.`;
+  return `You are a rigorous logical critic. Analyze in ${lang}.
+TEXT: """
 ${text}
-"""`;
+"""
+Check all categories: ${catalog}
+MANDATORY RULES:
+- First decide whether the text contains an argument, factual claim, or merely a standalone sentence, metaphor, joke, insult, question, or emotion. A sentence is not automatically an argument.
+- Never infer a fallacy from vocabulary, profanity, tone, metaphor, sarcasm, or unusual wording alone.
+- Before reporting a fallacy, identify the exact claim, premises, and inference. If absent, do not invent them.
+- Do not force a fallacy onto the text. Empty results are correct when no genuine defect exists.
+- Unsupported claims are not automatically fallacies; distinguish unsupported assertions from fallacious reasoning.
+- Distinguish logical errors, factual errors, unsupported claims, and ambiguity.
+- Contradiction requires genuinely incompatible propositions; causal fallacies require an actual causal claim.
+- Hasty generalization requires an inadequate sample; single-cause requires an unjustified exclusive/sufficient cause; equivocation requires an inference shifting between meanings.
+- Authority is fallacious only when it substitutes for evidence or is outside relevant expertise.
+- Do not duplicate one issue under several labels. Quote exact words and explain the defect using the text.
+- For each issue include quote, errorName, explanation, and suggestion.
+Return ONLY JSON with an issues array. Each issue must contain string fields quote, errorName, explanation, suggestion. If there are no genuine defects, return an empty issues array.
+  }`;
 }
 
 function extractIssues(raw: string): any[] {
