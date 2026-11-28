@@ -669,6 +669,12 @@ const ExamPaperContent = React.forwardRef<HTMLDivElement, ExamPaperProps>(({ tex
                   <div className="text-3xl mt-4 leading-loose pr-2" style={{ fontFamily: isFa ? '"RedPenFont", "Aref Ruqaa", cursive' : '"Caveat", cursive', fontWeight: 700 }}>
                     {f.explanation}
                   </div>
+                  {f.suggestion && (
+                    <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-xl leading-relaxed text-emerald-800">
+                      <span className="font-bold">{isFa ? 'پیشنهاد اصلاح:' : 'Suggested correction:'}</span>
+                      <div className="mt-1">{f.suggestion}</div>
+                    </div>
+                  )}
                 </div>
               </div>
             ))
