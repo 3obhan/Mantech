@@ -2,6 +2,7 @@ export type Fallacy = {
   quote: string;
   errorName: string;
   explanation: string;
+  suggestion?: string;
 };
 
 export type AnalysisResult = {
