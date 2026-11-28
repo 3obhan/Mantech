@@ -293,5 +293,6 @@ export async function runBrowserAIAnalysis(
       quote: String(item.quote ?? ''),
       errorName: String(item.errorName ?? ''),
       explanation: String(item.explanation ?? ''),
+      suggestion: String(item.suggestion ?? ''),
     }));
 }
