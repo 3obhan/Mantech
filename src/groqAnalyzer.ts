@@ -63,8 +63,14 @@ LAYER 1 — PURE RATIONALITY & SYSTEMATIC ERRORS: category mistakes, logical abs
 LAYER 2 — FORMAL & INFORMAL FALLACIES: strawman, ad hominem, circular reasoning / begging the question, hasty generalization, false dilemma, appeal to popularity, false cause / post hoc, slippery slope, appeal to emotion, appeal to false or irrelevant authority, equivocation, poisoning the well, tu quoque, red herring, and any other standard fallacy that genuinely applies.
 
 RULES:
-- Be strict and thorough: actively look for subtle, implicit fallacies, not just the obvious ones. Do not under-report.
-- Be fair: do not flag genuine artistic language, metaphor, humor, or plainly-labeled opinion as a logical error unless it's presented as a literal logical claim.
+- Judge the proposition and inference, NOT the vocabulary, tone, politeness, or offensiveness.
+- Vulgarity, profanity, insults, slang, and taboo words are not logical fallacies by themselves. Never mark a sentence as fallacious merely because it contains a vulgar word.
+- An insult is not automatically ad hominem. Mark ad hominem ONLY when an attack on a person is used as a premise or reason to dismiss/establish a claim. If there is no argument or inference, do not invent one.
+- Interpret idioms, metaphors, jokes, sarcasm, hyperbole, and figurative speech in their ordinary contextual meaning; do not treat them as literal factual claims unless the author clearly does so.
+- Equivalent meanings must receive equivalent logical evaluations regardless of wording. Replacing a vulgar metaphor with a polite metaphor must not change the verdict.
+- Example calibration: "ChatGPT thinks with its ass" and "ChatGPT thinks with its stomach" are both figurative insults/metaphors, not logical arguments. Neither is a fallacy merely because of the body part or wording. Do not invent a category error or absurdity from either phrase.
+- Before flagging anything, identify the exact proposition, the claim being supported or attacked, and the inference connecting them. The quoted segment must contain an actual reasoning error, not merely an offensive expression.
+- Be rigorous and thorough about genuine reasoning errors, but do not confuse bad manners with bad logic.
 - Find EVERY distinct issue you can — do not stop after the first one found.
 - If, after rigorous scrutiny, there are truly no errors, return an empty "issues" array. Do not invent issues that aren't there.
 - Respond with a single JSON object of exactly this shape, and nothing else — no markdown fences, no commentary:
