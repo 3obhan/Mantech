@@ -127,7 +127,13 @@ LAYER 1 — PURE RATIONALITY & SYSTEMATIC ERRORS: category mistakes, logical abs
 LAYER 2 — FORMAL & INFORMAL FALLACIES: strawman, ad hominem, circular reasoning / begging the question, hasty generalization, false dilemma, appeal to popularity, false cause / post hoc, slippery slope, appeal to emotion, appeal to false authority, equivocation, poisoning the well, and any other standard fallacy that applies.
 
 RULES:
-- Be rigorous but fair: do not flag artistic language, metaphor, or opinion as a logical error unless it is presented as a literal logical claim.
+- Analyze meaning and reasoning, never isolated vocabulary. Profanity, vulgar words, insults, slang, or shocking phrasing are NOT logical fallacies by themselves.
+- Distinguish an insult from an argument: flag ad hominem only when an attack on a person is used as a reason to accept or reject a claim. Merely saying something rude is not enough.
+- Treat metaphors, idioms, jokes, exaggeration, sarcasm, and figurative expressions as non-literal unless the text clearly presents them as factual premises or conclusions.
+- Do not infer a contradiction, category error, or absurdity from an unusual metaphor. For example, figurative phrases such as "thinking with one's stomach" or a vulgar equivalent must not be flagged merely because of their wording.
+- Apply the same logical standard to semantically equivalent statements even when one uses polite language and the other uses vulgar language. Rephrasing alone must not change the verdict.
+- Identify the actual proposition, its premises, and the inference connecting them before assigning any fallacy. If no argument or inference is being made, do not manufacture a fallacy.
+- Be rigorous but fair: flag only a genuine error in reasoning, not tone, taste, morality, offensiveness, or word choice.
 - Find EVERY distinct issue you can, do not stop after the first one.
 - If there are no errors at all, return an empty "issues" array.
 - Respond with a single JSON object of exactly this shape, and nothing else:
@@ -229,9 +235,9 @@ export async function runBrowserAIAnalysis(
   // That mode forces grammar-constrained decoding, which on some GPUs
   // (notably several AMD/WebGPU combinations) can hang indefinitely right
   // after model loading finishes while it compiles the JSON grammar.
-  // Instead we rely on strict prompting + robust parsing below, wrapped
-  // in a hard timeout so a stuck generation always recovers to the
-  // local rule engine instead of spinning forever.
+  // Instead we rely on strict semantic prompting + robust parsing below.
+  // A failed or timed-out model call is reported to the caller; there is
+  // deliberately no keyword/rule-based offline analysis fallback.
   let reply;
   try {
     reply = await generateOnce(eng, text, isPersian);
