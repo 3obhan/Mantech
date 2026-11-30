@@ -88,7 +88,7 @@ Type-check the project:
 npm run lint
 ```
 
-The production output is generated in `dist/`.
+The production output is generated in `dist/`
 
 **Important:** The source repository is publicly viewable, but the software is proprietary. Running, copying, modifying, deploying, or otherwise using it is not authorized by public access. See the LICENSE file and obtain written permission before any such use.
 
